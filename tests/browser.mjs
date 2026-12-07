@@ -48,9 +48,19 @@ try {
   for (const [label, button, count] of [['Reject all', '#reject', 1], ['Accept all', '#accept', 2]]) {
     await shop.click('#reset');
     let popup = await openPopup();
+    console.log('Starting', label);
     await popup.click('#record');
-    await popup.waitForFunction(() => document.querySelector('#record').textContent === 'Save receipt');
-    await closePopup(popup);
+    if (label === 'Reject all') {
+      const accessTarget = await browser.waitForTarget(t => t.url().startsWith(base + '/access.html?'));
+      const access = await accessTarget.asPage();
+      await access.waitForSelector('#allow:not([disabled])');
+      await access.click('#allow');
+      await access.waitForFunction(() => document.querySelector('#return').hidden === false);
+      await access.click('#return');
+    } else {
+      await popup.waitForFunction(() => document.querySelector('#record').textContent === 'Save receipt');
+      await closePopup(popup);
+    }
     await shop.click(button);
     await shop.waitForFunction(() => document.querySelector('#feedback').textContent.includes('Save your receipt'));
     popup = await openPopup();
