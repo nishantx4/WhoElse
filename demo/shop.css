@@ -1,0 +1,185 @@
+:root {
+  font: 16px/1.5 "Segoe UI",Arial,sans-serif;
+  color: #301b28;
+  background: #f8f2df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header,main {
+  width: min(940px,90%);
+  margin: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 2px solid #301b28;
+}
+
+header strong {
+  font-size: 24px;
+  letter-spacing: -1.3px;
+}
+
+a {
+  color: inherit;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: minmax(190px,40%) 1fr;
+  gap: clamp(20px,5vw,64px);
+  align-items: center;
+  padding: 36px 0;
+}
+
+.sleeve {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: #de6944;
+  color: #331e2e;
+  box-shadow: 7px 7px 0 #ccb99b;
+}
+
+.sleeve-title {
+  position: absolute;
+  top: 6%;
+  left: 8%;
+  z-index: 2;
+  font: bold clamp(39px,7vw,82px)/.8 Georgia,serif;
+  letter-spacing: -.075em;
+}
+
+.sun {
+  position: absolute;
+  right: 10%;
+  top: 25%;
+  width: 27%;
+  aspect-ratio: 1;
+  background: #f6c364;
+  border-radius: 50%;
+}
+
+.grooves {
+  position: absolute;
+  bottom: -45%;
+  left: -20%;
+  width: 145%;
+  height: 95%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center,#352130 0 8px,#ce7857 8px 10px);
+}
+
+small {
+  font: 13px monospace;
+}
+
+.listing h1 {
+  font: normal clamp(40px,7vw,76px)/1 Georgia,serif;
+  letter-spacing: -.065em;
+  margin: 12px 0;
+}
+
+.artist {
+  font-size: 21px;
+  margin: 0;
+}
+
+.listing p:last-child {
+  max-width: 42ch;
+}
+
+#choices {
+  background: #fffdf1;
+  border: 1px solid #a69884;
+  border-left: 5px solid #743d49;
+  padding: 20px 24px;
+}
+
+h2 {
+  font: normal 30px Georgia,serif;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+#choices p {
+  max-width: 70ch;
+  margin: 7px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 9px 15px;
+  border: 1px solid #533440;
+  background: transparent;
+  color: #3c2131;
+  border-radius: 4px;
+}
+
+button:disabled {
+  opacity: .65;
+}
+
+#accept {
+  background: #442535;
+  color: #fff9e6;
+}
+
+#feedback:not(:empty) {
+  font-weight: 600;
+}
+
+details {
+  padding: 18px 0 40px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+li {
+  margin: 5px 0;
+}
+
+#reset {
+  font-size: 13px;
+}
+
+@media(max-width:580px) {
+  .record {
+    grid-template-columns: 1fr;
+  }
+  .sleeve {
+    width: 70%;
+    margin: 0 auto;
+  }
+  .sleeve-title {
+    font-size: 54px;
+  }
+  header {
+    gap: 15px;
+    font-size: 13px;
+  }
+}
+

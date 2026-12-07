@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Side A Records · WhoElse demo</title>
+    <link rel="stylesheet" href="shop.css">
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>◉ Side A Records</strong>
+      <a href="#choices">Privacy choices ↓</a>
+    </header>
+    <main>
+      <section class="record">
+        <div class="sleeve" role="img" aria-label="Orange and plum album cover with a setting sun and concentric record grooves">
+          <div class="sleeve-title">Late<br>transit.</div>
+          <div class="sun"></div>
+          <div class="grooves"></div>
+        </div>
+        <div class="listing">
+          <small>WhoElse / local demo shop</small>
+          <h1>Late Transit</h1>
+          <p class="artist">The Platform Lights</p>
+          <p>A fictional record shop for trying two privacy choices. Both addresses used in this demo point to your own computer.</p>
+        </div>
+      </section>
+      <section id="choices">
+        <div>
+          <h2>Your privacy choices</h2>
+          <p>Essential storage remembers your choice. Optional analytics adds a listening-session request and two storage keys.</p>
+        </div>
+        <div class="actions">
+          <button id="reject">Reject all</button>
+          <button id="accept">Accept all</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </section>
+      <details open>
+        <summary>Compare these choices in WhoElse</summary>
+        <ol>
+          <li>Open the extension and start recording.</li>
+          <li>Click <b>Reject all</b>. Wait for the confirmation, then save the receipt as “Reject all”.</li>
+          <li>Reset this demo, start a second recording and choose <b>Accept all</b>. Save it as “Accept all”.</li>
+          <li>Open the receipt book and pick the other visit under <b>Compare with</b>.</li>
+        </ol>
+        <button id="reset">Reset demo</button>
+      </details>
+    </main>
+  </body>
+</html>
