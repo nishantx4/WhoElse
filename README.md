@@ -2,9 +2,23 @@
 
 One tab, two consent choices, two privacy receipts. WhoElse records which HTTP hosts responded after you started a recording and how the names of the page’s local and session storage keys changed. You choose when to record. Receipts stay in your browser.
 
+## A quick look
+
+The included record shop gives you two choices to compare. Rejecting sends one request to the page’s host. Accepting also contacts a second local hostname and adds two more storage keys.
+
+![Side A Records demo shop with Reject all and Accept all buttons](demo/demo-shop.webp)
+
+![WhoElse recording popup showing two observed HTTP responses](demo/recording-popup.webp)
+
+![Receipt book comparing responding hosts and storage keys for both consent choices](demo/receipt-comparison.webp)
+
+The shop screenshot is from the running loopback demo. The popup and receipt-book screenshots render the extension’s own UI with fixtures from the integration test. The screenshot below is the native permission prompt from desktop Chrome.
+
+![Chrome’s site-access permission dialog over the WhoElse access page](demo/chrome-permission.webp)
+
 ## Install on desktop Chrome
 
-1. Extract the ZIP into a folder you can keep.
+1. Download the repository with **Code → Download ZIP** and extract it into a folder you can keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the **extension** folder containing `manifest.json`.
 4. Pin WhoElse from the extensions menu for easy access.
@@ -51,4 +65,4 @@ Run the integration check with Node 22+ and Python 3 on your PATH:
 node --test tests/demo.test.mjs
 ```
 
-It exercises the actual shop callbacks and recorder against the live local server, with Chrome’s extension APIs simulated. It checks tab isolation, both consent paths, storage differences, worker restart, navigation and deletion. To check browser permissions and toolbar interaction, follow the desktop demo above.
+The integration test checks tab isolation, both consent paths, storage differences, worker restart, navigation and deletion with simulated Chrome APIs. A separate Chromium check verified the demo’s one-request and two-request paths and rendered the receipt comparison. The [desktop Chrome run](https://github.com/nishantx4/WhoElse/actions/runs/47781772562) opened the extension from the toolbar and reached the real permission prompt, then timed out waiting for the Reject all response count. The full installed-extension flow has not passed yet.
