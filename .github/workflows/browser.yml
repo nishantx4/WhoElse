@@ -20,6 +20,7 @@ jobs:
           node-version: 24
       - run: node --test tests/demo.test.mjs
       - run: npm install --no-save --package-lock=false puppeteer
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xdotool tesseract-ocr imagemagick
       - run: xvfb-run -a node tests/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
