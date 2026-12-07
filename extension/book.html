@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Receipt book · WhoElse</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="book.js"></script>
+  </head>
+  <body class="book">
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <div class="brand"><span class="mark" aria-hidden="true">W</span>WhoElse</div>
+        <span class="local">● On this device</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-title">
+        <div>
+          <h1>Receipt book<span>.</span></h1>
+          <p>See which hosts answered, and what changed on the page.</p>
+        </div>
+        <span class="tally" id="tally"></span>
+      </div>
+      <p id="message" role="status"></p>
+      <div class="layout">
+        <aside>
+          <h2>Saved visits</h2>
+          <nav id="visits" aria-label="Saved visits"></nav>
+        </aside>
+        <section id="detail" aria-label="Receipt details"></section>
+      </div>
+    </main>
+    <template id="empty">
+      <div class="empty">
+        <span class="mark" aria-hidden="true">W</span>
+        <h2>Your first receipt starts in a tab.</h2>
+        <p>Open a website, click WhoElse in the toolbar, and choose <b>Start recording</b>. Make a choice on the page, then reopen WhoElse and save your receipt.</p>
+      </div>
+    </template>
+  </body>
+</html>

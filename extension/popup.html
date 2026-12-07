@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>WhoElse</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header class="brand"><span class="mark" aria-hidden="true">W</span>WhoElse</header>
+    <main>
+      <h1>Who answered?</h1>
+      <p id="intro">Record the HTTP responses and storage changes you can observe after a click.</p>
+      <section class="slip">
+        <div class="eyebrow" id="status">Selected tab</div>
+        <strong id="site">Checking tab…</strong>
+        <p id="count"></p>
+        <div id="naming" hidden>
+          <label for="label">Receipt name</label>
+          <input id="label" maxlength="50" placeholder="e.g. Accept all" list="choices">
+          <datalist id="choices">
+            <option value="Accept all"></option>
+            <option value="Reject all"></option>
+          </datalist>
+        </div>
+        <button id="record" disabled>Start recording</button>
+      </section>
+      <p id="notice" role="status"></p>
+      <button class="link" id="archive">Open receipt book ↗</button>
+    </main>
+  </body>
+</html>

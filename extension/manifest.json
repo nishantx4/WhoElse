@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "WhoElse",
+  "description": "Record a privacy receipt for one tab and compare what changes after a consent choice.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "102",
+  "permissions": ["activeTab", "scripting", "storage", "webRequest", "webNavigation"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "WhoElse", "default_popup": "popup.html" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
