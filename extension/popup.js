@@ -24,8 +24,13 @@ get('record').addEventListener('click', async () => {
       await send('save', {label: get('label').value});
       get('label').value = '';
       get('notice').textContent = 'Saved to your receipt book.';
+    } else if (!await chrome.permissions.contains({origins})) {
+      const access = new URL(chrome.runtime.getURL('access.html'));
+      access.searchParams.set('tab', tab.id);
+      access.searchParams.set('origin', new URL(tab.url).origin);
+      await chrome.tabs.create({url: access.href});
+      window.close();
     } else {
-      if (!await chrome.permissions.request({origins})) throw new Error('Site access is needed to observe responses from other hosts.');
       await send('start', {tabId: tab.id});
     }
   } catch (error) { get('notice').textContent = error.message; }

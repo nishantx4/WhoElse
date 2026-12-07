@@ -49,12 +49,13 @@ async function history() {
   return (await chrome.storage.local.get('receipts')).receipts || [];
 }
 
-async function start(tabId) {
+async function start(tabId, expectedOrigin) {
   if (active) throw new Error('Finish the current recording first.');
   const tab = await chrome.tabs.get(tabId);
   if (tab.incognito) throw new Error('Recording is unavailable in private windows.');
   const origin = pageOrigin(tab.url);
   if (!origin || tab.status !== 'complete') throw new Error('Open a fully loaded HTTP or HTTPS page first.');
+  if (expectedOrigin && origin !== expectedOrigin) throw new Error('The selected tab changed sites. Start again from its toolbar.');
   const before = await readStorage(tabId, origin);
   const current = await chrome.tabs.get(tabId);
   if (current.status !== 'complete' || pageOrigin(current.url) !== origin) throw new Error('The page changed. Try again.');
@@ -117,7 +118,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       case 'history':
         return history();
       case 'start':
-        return start(msg.tabId);
+        return start(msg.tabId, msg.origin);
       case 'save':
         return finish(msg.label || '', 'saved');
       case 'delete':

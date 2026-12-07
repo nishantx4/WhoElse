@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Site access · WhoElse</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="access.js"></script>
+  </head>
+  <body class="book">
+    <header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="mark" aria-hidden="true">W</span>WhoElse</div></div></header>
+    <main class="wrap">
+      <div class="page-title"><div><h1>Site access<span>.</span></h1><p>Allow WhoElse to record responses from the hosts this page contacts.</p></div></div>
+      <section class="slip">
+        <div class="eyebrow">Selected site</div>
+        <h2 id="site"></h2>
+        <p>Chrome asks for access across websites because a single tab can contact many hosts. Each recording covers one tab, starts on your request, and stays on this device.</p>
+        <button id="allow" disabled>Allow site access and start</button>
+        <button id="return" hidden>Return to the recording tab</button>
+        <p id="status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>
