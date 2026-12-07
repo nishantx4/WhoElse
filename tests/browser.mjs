@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {execFileSync, spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {mkdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -20,8 +20,7 @@ try {
     headless: false,
     enableExtensions: true,
     defaultViewport: null,
-    args: ['--no-sandbox', '--window-size=1280,1000', '--test-type',
-      '--apps-gallery-install-auto-confirm-for-tests=accept']
+    args: ['--no-sandbox', '--window-size=1280,1000']
   });
   const version = await browser.version();
   console.log('Running', version);
@@ -55,7 +54,13 @@ try {
       const access = await accessTarget.asPage();
       await access.waitForSelector('#allow:not([disabled])');
       await access.click('#allow');
-      await access.waitForFunction(() => document.querySelector('#return').hidden === false);
+      try {
+        await access.waitForSelector('#return:not([hidden])', {timeout: 2000});
+      } catch {
+        console.log('First-use status:', await access.$eval('#status', node => node.textContent));
+        execFileSync('python3', ['tests/approve-dialog.py', path.join(output, 'permission-dialog.png')], {stdio: 'inherit'});
+        await access.waitForSelector('#return:not([hidden])', {timeout: 10000});
+      }
       await access.click('#return');
     } else {
       await popup.waitForFunction(() => document.querySelector('#record').textContent === 'Save receipt');
